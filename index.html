@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BS Shop | Onlayn Do'kon</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- HEADER / NAV -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-black tracking-tight text-indigo-600 flex items-center gap-2">
+                <i class="fa-solid fa-bag-shopping"></i> BS<span class="text-slate-900">SHOP</span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="hidden md:flex space-x-8 font-medium text-slate-600">
+                <a href="#" class="text-indigo-600">Bosh sahifa</a>
+                <a href="#katalog" class="hover:text-indigo-600 transition">Katalog</a>
+                <a href="#aksiyalar" class="hover:text-indigo-600 transition">Aksiyalar</a>
+            </nav>
+
+            <!-- O'ng tomon boshqaruv paneli -->
+            <div class="flex items-center gap-4">
+                <!-- Login tugmasi -->
+                <button onclick="toggleAuthModal()" class="flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl font-medium transition cursor-pointer">
+                    <i class="fa-regular fa-user text-lg"></i>
+                    <span class="hidden sm:inline">Kirish</span>
+                </button>
+
+                <!-- Savatcha tugmasi -->
+                <button onclick="toggleCart()" class="relative bg-slate-100 hover:bg-slate-200 text-slate-700 p-3 rounded-full transition flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-indigo-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- BANNER SECTION -->
+    <section class="bg-gradient-to-r from-indigo-900 to-slate-900 text-white py-20 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div>
+                <span class="bg-indigo-500/30 text-indigo-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Mavsumiy chegirmalar</span>
+                <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight mt-4 leading-tight">
+                    Eng sara mahsulotlar <br><span class="text-indigo-400">Hamyonbop narxlarda!</span>
+                </h1>
+                <p class="text-slate-300 mt-4 text-lg">
+                    Sifatli kafolat va tezkor yetkazib berish xizmati bilan uyingizdan chiqmay xarid qiling.
+                </p>
+                <div class="mt-8">
+                    <a href="#katalog" class="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3.5 rounded-xl font-semibold transition inline-block shadow-lg shadow-indigo-600/30">
+                        Xaridni boshlash
+                    </a>
+                </div>
+            </div>
+            <div class="hidden md:flex justify-center">
+                <i class="fa-solid fa-store text-[12rem] text-indigo-500/20"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAHSULOTLAR KATALOGI -->
+    <main id="katalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="mb-10">
+            <h2 class="text-3xl font-bold tracking-tight text-slate-900">Bizning Mahsulotlar</h2>
+            <p class="text-slate-500 mt-1">Siz uchun eng yaxshilarini saraladik</p>
+        </div>
+
+        <!-- Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Mahsulot 1 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div class="p-6 bg-slate-100 flex items-center justify-center h-48 text-slate-400">
+                    <i class="fa-solid fa-laptop text-6xl text-indigo-400"></i>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Elektronika</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Zamonaviy Noutbuk</h3>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between">
+                        <span class="text-xl font-black text-slate-950">7 500 000 so'm</span>
+                        <button onclick="addToCart('Zamonaviy Noutbuk', 7500000)" class="bg-indigo-600 hover:bg-indigo-500 text-white p-2.5 rounded-xl transition cursor-pointer">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mahsulot 2 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div class="p-6 bg-slate-100 flex items-center justify-center h-48 text-slate-400">
+                    <i class="fa-solid fa-mobile-screen-button text-6xl text-cyan-400"></i>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Smartfonlar</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Smartfon Pro Max</h3>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between">
+                        <span class="text-xl font-black text-slate-950">4 200 000 so'm</span>
+                        <button onclick="addToCart('Smartfon Pro Max', 4200000)" class="bg-indigo-600 hover:bg-indigo-500 text-white p-2.5 rounded-xl transition cursor-pointer">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mahsulot 3 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div class="p-6 bg-slate-100 flex items-center justify-center h-48 text-slate-400">
+                    <i class="fa-solid fa-headphones text-6xl text-emerald-400"></i>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Aksessuarlar</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Simsiz Quloqchin</h3>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between">
+                        <span class="text-xl font-black text-slate-950">350 000 so'm</span>
+                        <button onclick="addToCart('Simsiz Quloqchin', 350000)" class="bg-indigo-600 hover:bg-indigo-500 text-white p-2.5 rounded-xl transition cursor-pointer">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mahsulot 4 -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                <div class="p-6 bg-slate-100 flex items-center justify-center h-48 text-slate-400">
+                    <i class="fa-solid fa-clock text-6xl text-amber-400"></i>
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Gadjetlar</span>
+                        <h3 class="text-lg font-bold text-slate-900 mt-1">Smart Soat X</h3>
+                    </div>
+                    <div class="mt-4 flex items-center justify-between">
+                        <span class="text-xl font-black text-slate-950">600 000 so'm</span>
+                        <button onclick="addToCart('Smart Soat X', 600000)" class="bg-indigo-600 hover:bg-indigo-500 text-white p-2.5 rounded-xl transition cursor-pointer">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AUTH MODAL (LOGIN/LOGOUT OYNASI) -->
+    <div id="auth-modal" class="fixed inset-0 z-50 overflow-y-auto hidden flex items-center justify-center p-4">
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm" onclick="toggleAuthModal()"></div>
+        <div class="relative bg-white w-full max-w-md rounded-2xl shadow-2xl p-8 border border-slate-100 transform transition-all">
+            <!-- Close Button -->
+            <button onclick="toggleAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 cursor-pointer">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            
+            <!-- Modal Title -->
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-black text-slate-900">Tizimga kirish</h3>
+                <p class="text-sm text-slate-500 mt-1">Buyurtmalaringizni kuzatib borish uchun kiring</p>
+            </div>
+
+            <!-- Form -->
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Telefon raqam yoki Email</label>
+                    <input type="text" placeholder="example@mail.com yoki +998" required
+                        class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition bg-slate-50">
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-1.5">
+                        <label class="text-sm font-semibold text-slate-700">Parol</label>
+                        <a href="#" class="text-xs font-medium text-indigo-600 hover:underline">Parolni unutdingizmi?</a>
+                    </div>
+                    <input type="password" placeholder="••••••••" required
+                        class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-600 transition bg-slate-50">
+                </div>
+                <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3.5 rounded-xl transition shadow-lg shadow-indigo-600/20 cursor-pointer">
+                    Kirish
+                </button>
+            </form>
+
+            <!-- Bottom Note -->
+            <div class="text-center mt-6 text-sm text-slate-500">
+                Hisobingiz yo'qmi? <a href="#" class="text-indigo-600 font-semibold hover:underline">Ro'yxatdan o'tish</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ONLAYN SAVATCHA -->
+    <div id="cart-sidebar" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-slate-900/50 backdrop-blur-sm" onclick="toggleCart()"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-white shadow-2xl flex flex-col">
+                <div class="p-6 border-b border-slate-200 flex items-center justify-between">
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-cart-shopping text-indigo-600"></i> Xarid Savatchasi
+                    </h3>
+                    <button onclick="toggleCart()" class="text-slate-400 hover:text-slate-500 cursor-pointer">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+
+                <!-- Savatcha Ichidagi Mahsulotlar Ro'yxati -->
+                <div class="flex-1 overflow-y-auto p-6 space-y-4" id="cart-items">
+                    <p class="text-slate-400 text-center py-8" id="empty-msg">Savatchangiz bo'sh</p>
+                </div>
+
+                <!-- Jami summa va Buyurtma berish -->
+                <div class="p-6 border-t border-slate-200 bg-slate-50">
+                    <div class="flex justify-between text-base font-bold text-slate-900">
+                        <span>Jami summa:</span>
+                        <span id="cart-total">0 so'm</span>
+                    </div>
+                    <div class="mt-6">
+                        <a id="checkout-btn" href="tel:+998955746602" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white text-center py-3.5 rounded-xl font-semibold transition block shadow-lg shadow-indigo-600/20">
+                            <i class="fa-solid fa-phone mr-2"></i> Telefon orqali buyurtma berish
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-8 text-center text-slate-500 text-sm">
+        <p>&copy; 2026 BS SHOP. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <!-- INTERAKTIV JAVASCRIPT FUNKSIYALARI -->
+    <script>
+        let cart = [];
+
+        // Login oynasini ochish/yopish
+        function toggleAuthModal() {
+            const modal = document.getElementById('auth-modal');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Login formasi bosilganda
+        function handleLogin(event) {
+            event.preventDefault();
+            alert("Muvaffaqiyatli tizimga kirdingiz!");
+            toggleAuthModal();
+        }
+
+        // Savatchani ochish/yopish
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.classList.toggle('hidden');
+        }
+
+        // Mahsulot qo'shish
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        // Mahsulotni o'chirish
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        // UI yangilash
+        function updateCartUI() {
+            const countEl = document.getElementById('cart-count');
+            const itemsContainer = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            const emptyMsg = document.getElementById('empty-msg');
+            
+            let totalCount = 0;
+            let totalPrice = 0;
+            itemsContainer.innerHTML = '';
+
+            if (cart.length === 0) {
+                itemsContainer.appendChild(emptyMsg);
+            } else {
+                cart.forEach((item, index) => {
+                    totalCount += item.qty;
+                    totalPrice += (item.price * item.qty);
+
+                    const div = document.createElement('div');
+                    div.className = "flex items-center justify-between bg-slate-50 border border-slate-200 p-4 rounded-xl shadow-sm";
+                    div.innerHTML = `
+                        <div>
+                            <h4 class="font-bold text-slate-950 text-sm">${item.name}</h4>
+                            <p class="text-xs text-slate-400 mt-0.5">${item.price.toLocaleString()} so'm x ${item.qty}</p>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700 p-2 cursor-pointer">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    `;
+                    itemsContainer.appendChild(div);
+                });
+            }
+
+            countEl.innerText = totalCount;
+            totalEl.innerText = totalPrice.toLocaleString() + " so'm";
+        }
+    </script>
+</body>
+</html>
